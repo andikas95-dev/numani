@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="NU MA NI Option 03 Icon - Crispy Bite Ticket">
+  <path d="M20 26 H86 L104 44 V104 H20 Z" fill="#141414"/>
+  <path d="M14 20 H80 L98 38 V98 H14 Z" fill="#FFB800" stroke="#141414" stroke-width="5" stroke-linejoin="miter"/>
+  <polygon points="84,18 102,18 102,36" fill="#D92B2B"/>
+  <path d="M32 80 V38 H46 L66 64 V38 H80 V80 H66 L46 54 V80 Z" fill="#141414"/>
+  <circle cx="24" cy="30" r="3" fill="#D92B2B"/>
+</svg>

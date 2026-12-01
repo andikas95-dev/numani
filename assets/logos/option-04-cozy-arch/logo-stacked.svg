@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" width="280" height="240" role="img" aria-label="NU MA NI Option 04 Stacked - Hearth Arch Monogram">
+  <g transform="translate(80, 12)">
+    <path d="M22 98 V54 C22 33 39 16 60 16 C81 16 98 33 98 54 V98 Z" fill="#2B1E19"/>
+    <path d="M30 92 V55 C30 38.4 43.4 25 60 25 C76.6 25 90 38.4 90 55 V92" fill="none" stroke="#C99A49" stroke-width="2"/>
+    <path d="M56 38 C56 32, 64 32, 64 26" fill="none" stroke="#C99A49" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M42 84 V48 H48 L72 75 V48 H78 V84 H72 L48 57 V84 Z" fill="#F6EFE6"/>
+    <line x1="14" y1="103" x2="106" y2="103" stroke="#C99A49" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="140" y="168" text-anchor="middle" font-family="'Fraunces', 'Playfair Display', Georgia, serif" font-size="34" font-weight="700" letter-spacing="5" fill="#2B1E19">NU MA NI</text>
+  <line x1="62" y1="181" x2="218" y2="181" stroke="#C99A49" stroke-width="1.2"/>
+  <text x="140" y="203" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.2" fill="#B85A3A">GOOD FOOD, HAPPY MOOD!</text>
+</svg>

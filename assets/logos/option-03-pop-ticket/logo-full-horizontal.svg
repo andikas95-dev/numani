@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120" role="img" aria-label="NU MA NI Option 03 Horizontal - Crispy Bite Ticket">
+  <g transform="translate(8, 6) scale(0.88)">
+    <path d="M20 26 H86 L104 44 V104 H20 Z" fill="#141414"/>
+    <path d="M14 20 H80 L98 38 V98 H14 Z" fill="#FFB800" stroke="#141414" stroke-width="5" stroke-linejoin="miter"/>
+    <polygon points="84,18 102,18 102,36" fill="#D92B2B"/>
+    <path d="M32 80 V38 H46 L66 64 V38 H80 V80 H66 L46 54 V80 Z" fill="#141414"/>
+    <circle cx="24" cy="30" r="3" fill="#D92B2B"/>
+  </g>
+  <text x="128" y="66" font-family="'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif" font-size="48" font-weight="900" letter-spacing="2" fill="#141414">NU MA NI</text>
+  <rect x="128" y="76" width="278" height="24" rx="4" fill="#D92B2B"/>
+  <text x="267" y="93" text-anchor="middle" font-family="'Space Mono', 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.6" fill="#FAF7F0">GOOD FOOD, HAPPY MOOD!</text>
+</svg>

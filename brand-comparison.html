@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id" data-direction="a">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NU MA NI — 8-Option Brandkit Comparison Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/direction-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #121110;
+      color: #F4EFE8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 17, 16, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 15px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-title { display: flex; align-items: baseline; gap: 12px; }
+    .brand-title h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.14em; }
+    .brand-title span { font-size: 12px; color: #A8A095; font-family: 'IBM Plex Mono', monospace; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #C7BFB4;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.18s, color 0.18s;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 40px 28px 96px; }
+
+    .hero {
+      padding: 18px 0 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 44px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #F4B731;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin-top: 14px; color: #B9B0A4; font-size: 15px; max-width: 64ch; }
+    .hero-meta {
+      background: #1B1917;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px 22px;
+      font-size: 13px;
+    }
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 12px;
+    }
+    .hero-meta-row:last-child { border-bottom: 0; }
+    .hero-meta-row span:first-child { color: #8E867B; }
+    .hero-meta-row span:last-child { font-weight: 600; text-align: right; }
+
+    .section { margin-bottom: 76px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-head h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+    .section-head p { color: #A8A095; font-size: 14px; margin-top: 4px; }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      background: #1B1A18;
+      color: #CCC4B9;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .filter-btn:hover { border-color: rgba(255, 255, 255, 0.35); color: #FFF; }
+    .filter-btn.active {
+      background: #F4EFE8;
+      color: #141414;
+      border-color: #F4EFE8;
+    }
+
+    /* Series Divider */
+    .series-banner {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #1A1917;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #F4B731;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+    .series-banner.s2 { border-left-color: #E24A2B; }
+    .series-banner strong { font-size: 14px; letter-spacing: 0.02em; }
+    .series-banner span { font-size: 12px; color: #9E968B; font-family: 'IBM Plex Mono', monospace; }
+
+    /* Brandkit Grid */
+    .boards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .board-card {
+      background: #1A1917;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .board-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.25); }
+    .board-card.hidden, .logo-col.hidden, .series-banner.hidden { display: none; }
+    .board-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #111;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .board-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(18, 17, 16, 0.85);
+      color: #F4EFE8;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .board-body { padding: 20px 22px 22px; }
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .dir-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.07em;
+    }
+    .series-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #A8A095;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .rec-tag {
+      background: rgba(244, 183, 49, 0.16);
+      color: #F4B731;
+      border: 1px solid rgba(244, 183, 49, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .board-body h4 { font-size: 18px; font-weight: 700; }
+    .board-body p { font-size: 13.5px; color: #B4ACA0; margin-top: 6px; }
+    .mini-swatches { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .mini-sw {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 4px 9px 4px 5px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+      color: #E5DED4;
+    }
+    .mini-sw:hover { border-color: rgba(255, 255, 255, 0.35); }
+    .dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+    /* Logo Comparison Grid */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .logo-col {
+      background: #1A1917;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .logo-col h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-sub {
+      font-size: 11.5px;
+      color: #9A9287;
+      margin-top: -6px;
+    }
+    .logo-stage-light {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 164px;
+      cursor: zoom-in;
+    }
+    .logo-stage-light img { max-width: 100%; max-height: 144px; object-fit: contain; }
+    .logo-stage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .logo-mini-box {
+      background: #F6F4EF;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #333;
+      font-size: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .ojol-icon-test {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+    .ojol-icon-test img { width: 38px; height: 38px; object-fit: contain; }
+
+    /* Live Interactive Simulator */
+    .switcher-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .switcher-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .switcher-row-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #9A9287;
+      min-width: 112px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .switch-btn {
+      background: #1C1B19;
+      color: #D8D1C7;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .switch-btn:hover { border-color: rgba(255, 255, 255, 0.4); color: #FFF; }
+    .switch-btn.active {
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      border-color: var(--brand-primary);
+    }
+
+    .sim-stage {
+      background: var(--brand-bg);
+      color: var(--brand-ink);
+      border-radius: 22px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.25s, color 0.25s;
+    }
+    .sim-grid { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 22px; align-items: start; }
+    .sim-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--brand-radius-card);
+      padding: 20px;
+      color: var(--brand-ink);
+    }
+    .sim-label {
+      font-family: var(--brand-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-muted);
+      margin-bottom: 14px;
+    }
+    .sim-title { font-family: var(--brand-font-display); font-size: 24px; font-weight: 800; line-height: 1.15; }
+    .sim-btn {
+      display: inline-block;
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      padding: 8px 15px;
+      border-radius: var(--brand-radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .sim-menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .sim-social {
+      background: var(--brand-primary);
+      color: var(--brand-on-primary);
+      border-radius: var(--brand-radius-card);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+    }
+    .sim-seal {
+      margin-top: 16px;
+      background: var(--brand-accent);
+      color: var(--brand-on-accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--brand-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      border: 1.5px dashed var(--brand-ink);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #1A1917;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.07); vertical-align: top; }
+    th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A8A095;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.92);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #F4EFE8;
+      color: #141414;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+      z-index: 110;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1100px) {
+      .hero, .boards-grid, .sim-grid { grid-template-columns: 1fr; }
+      .logo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .logo-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 14px 18px; }
+      .container { padding: 24px 16px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">
+      <h1>NU MA NI</h1>
+      <span>BRANDKIT COMPARISON · 8 OPTIONS (2 SERIES)</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#boards">8 Brandkits (3×3)</a>
+      <a href="#logos">8 Logos &amp; Ojol Icon</a>
+      <a href="#simulator">Live Preview</a>
+      <a href="#scorecard">Scorecard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Good Food, Happy Mood! · Complete 8-Option Studio</div>
+        <h2>Bandingkan 8 Opsi Identitas Visual NU MA NI</h2>
+        <p>
+          Semua <strong>8 opsi</strong> tersusun dalam 2 seri besar: <strong>Seri 1 (Opsi 01–04: Original Metaphor &amp; Monogram)</strong>
+          dan <strong>Seri 2 (Opsi 05–08: Referensi Kuliner <code>@ref/</code>)</strong>. Gunakan tombol filter di bawah untuk melihat semuanya,
+          membandingkan per seri, atau membandingkan dua versi logo pada gaya warna yang sama (misal Playful 01 vs 05).
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-row"><span>Nama Brand</span><span>NU MA NI</span></div>
+        <div class="hero-meta-row"><span>Tagline</span><span>Good Food, Happy Mood!</span></div>
+        <div class="hero-meta-row"><span>Total Opsi</span><span>8 Opsi (4 Original + 4 Ref Kuliner)</span></div>
+        <div class="hero-meta-row"><span>Kanal Utama</span><span>Booth Takeaway &amp; Ojol</span></div>
+        <div class="hero-meta-row"><span>Total Aset Logo</span><span>8 Raster + 32 SVG Siap Cetak</span></div>
+      </div>
+    </section>
+
+    <!-- 1. 8 BRANDKIT 3x3 BOARDS -->
+    <section id="boards" class="section">
+      <div class="section-head">
+        <div>
+          <h3>01. Brandkit Presentation Boards (8 × Grid 3×3)</h3>
+          <p>Filter berdasarkan seri atau gaya visual. Klik board mana saja untuk membuka mode layar penuh (lightbox).</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" onclick="filterOptions('all', this)">Semua (8 Opsi)</button>
+        <button class="filter-btn" onclick="filterOptions('s1', this)">Seri 1: Original (01–04)</button>
+        <button class="filter-btn" onclick="filterOptions('s2', this)">Seri 2: Ref @ref/ (05–08)</button>
+        <button class="filter-btn" onclick="filterOptions('a', this)">Playful (01 vs 05)</button>
+        <button class="filter-btn" onclick="filterOptions('b', this)">Asian Minimalist (02 vs 06)</button>
+        <button class="filter-btn" onclick="filterOptions('c', this)">Street Pop (03 vs 07)</button>
+        <button class="filter-btn" onclick="filterOptions('d', this)">Premium Cozy (04 vs 08)</button>
+      </div>
+
+      <div class="boards-grid" id="boards-grid">
+        <div class="series-banner" data-series-banner="s1">
+          <strong>SERI 1 · ORIGINAL METAPHOR &amp; MONOGRAM (OPSI 01–04)</strong>
+          <span>Steaming Bowl · Bamboo Steamer N · Bite Ticket N · Hearth Arch N</span>
+        </div>
+
+        <!-- OPSI 01 -->
+        <article class="board-card" data-series="s1" data-style="a">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-01-playful-bowl-board.jpg')">
+            <img src="assets/brandkits/option-01-playful-bowl-board.jpg" alt="Opsi 01 Steaming Smile Bowl Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#E24A2B;color:#FFF8EE;">OPSI 01 · A1</span>
+              <span class="rec-tag">★ Favorit Seri 1</span>
+            </div>
+            <h4>Modern Playful — Steaming Smile Bowl</h4>
+            <p>Mangkuk hangat dengan kurva senyum &amp; 3 garis uap dimsum. Paling literal dan akrab dengan janji <em>"Happy Mood!"</em>.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#E24A2B')"><span class="dot" style="background:#E24A2B"></span>#E24A2B</button>
+              <button class="mini-sw" onclick="copyHex('#F4B731')"><span class="dot" style="background:#F4B731"></span>#F4B731</button>
+              <button class="mini-sw" onclick="copyHex('#FFF8EE')"><span class="dot" style="background:#FFF8EE"></span>#FFF8EE</button>
+              <button class="mini-sw" onclick="copyHex('#1F1A17')"><span class="dot" style="background:#1F1A17"></span>#1F1A17</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPSI 02 -->
+        <article class="board-card" data-series="s1" data-style="b">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-02-minimal-steamer-board.png')">
+            <img src="assets/brandkits/option-02-minimal-steamer-board.png" alt="Opsi 02 Bamboo Steamer N Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#1E4D3B;color:#F7F4EC;">OPSI 02 · B1</span>
+              <span class="series-tag">Seri 1 · Original</span>
+            </div>
+            <h4>Asian Minimalist — Bamboo Steamer Seal "N"</h4>
+            <p>Stempel kukusan bambu melingkar dengan huruf <strong>N</strong> ruang negatif &amp; chop merah. Sangat ikonik untuk dimsum modern.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#1E4D3B')"><span class="dot" style="background:#1E4D3B"></span>#1E4D3B</button>
+              <button class="mini-sw" onclick="copyHex('#C83E2B')"><span class="dot" style="background:#C83E2B"></span>#C83E2B</button>
+              <button class="mini-sw" onclick="copyHex('#F7F4EC')"><span class="dot" style="background:#F7F4EC"></span>#F7F4EC</button>
+              <button class="mini-sw" onclick="copyHex('#171917')"><span class="dot" style="background:#171917"></span>#171917</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPSI 03 -->
+        <article class="board-card" data-series="s1" data-style="c">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-03-pop-ticket-board.png')">
+            <img src="assets/brandkits/option-03-pop-ticket-board.png" alt="Opsi 03 Crispy Bite Ticket Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#FFB800;color:#141414;">OPSI 03 · C1</span>
+              <span class="series-tag">Seri 1 · Original</span>
+            </div>
+            <h4>Bold Street-Food Pop — Crispy Bite Ticket "N"</h4>
+            <p>Badge kotak jajanan berpotongan gigitan 45° dengan monogram <strong>N</strong> tebal &amp; kontras kuning-hitam super mencolok.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#FFB800')"><span class="dot" style="background:#FFB800"></span>#FFB800</button>
+              <button class="mini-sw" onclick="copyHex('#D92B2B')"><span class="dot" style="background:#D92B2B"></span>#D92B2B</button>
+              <button class="mini-sw" onclick="copyHex('#141414')"><span class="dot" style="background:#141414"></span>#141414</button>
+              <button class="mini-sw" onclick="copyHex('#FAF7F0')"><span class="dot" style="background:#FAF7F0"></span>#FAF7F0</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPSI 04 -->
+        <article class="board-card" data-series="s1" data-style="d">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-04-cozy-arch-board.png')">
+            <img src="assets/brandkits/option-04-cozy-arch-board.png" alt="Opsi 04 Hearth Arch Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#B85A3A;color:#F6EFE6;">OPSI 04 · D1</span>
+              <span class="series-tag">Seri 1 · Original</span>
+            </div>
+            <h4>Premium Cozy — Hearth Arch Monogram "N"</h4>
+            <p>Lengkungan kubah hangat bergaya hospitality dengan aksen garis brass &amp; monogram <strong>N</strong> elegan untuk segmen premium.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#2B1E19')"><span class="dot" style="background:#2B1E19"></span>#2B1E19</button>
+              <button class="mini-sw" onclick="copyHex('#B85A3A')"><span class="dot" style="background:#B85A3A"></span>#B85A3A</button>
+              <button class="mini-sw" onclick="copyHex('#C99A49')"><span class="dot" style="background:#C99A49"></span>#C99A49</button>
+              <button class="mini-sw" onclick="copyHex('#F6EFE6')"><span class="dot" style="background:#F6EFE6"></span>#F6EFE6</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="series-banner s2" data-series-banner="s2">
+          <strong>SERI 2 · REFERENSI KULINER @ref/ (OPSI 05–08)</strong>
+          <span>Fork &amp; Spoon Wave · 3-Prong Fork + Steam · Delivery Pin · Cloche &amp; Cutlery</span>
+        </div>
+
+        <!-- OPSI 05 -->
+        <article class="board-card" data-series="s2" data-style="a">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-05-playful-cutlery-board.png')">
+            <img src="assets/brandkits/option-05-playful-cutlery-board.png" alt="Opsi 05 Culinary Circle Wave Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#E24A2B;color:#FFF8EE;">OPSI 05 · A2</span>
+              <span class="rec-tag">★ Favorit Seri 2</span>
+            </div>
+            <h4>Modern Playful — Culinary Circle Wave</h4>
+            <p>Terinspirasi <code>ref/01, 10, 12, 16</code> — lingkaran Chili Persimmon &amp; Golden Fry dibelah <em>negative-space</em> garpu &amp; sendok ceria.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#E24A2B')"><span class="dot" style="background:#E24A2B"></span>#E24A2B</button>
+              <button class="mini-sw" onclick="copyHex('#F4B731')"><span class="dot" style="background:#F4B731"></span>#F4B731</button>
+              <button class="mini-sw" onclick="copyHex('#FFF8EE')"><span class="dot" style="background:#FFF8EE"></span>#FFF8EE</button>
+              <button class="mini-sw" onclick="copyHex('#1F1A17')"><span class="dot" style="background:#1F1A17"></span>#1F1A17</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPSI 06 -->
+        <article class="board-card" data-series="s2" data-style="b">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-06-minimal-fork-steam-board.png')">
+            <img src="assets/brandkits/option-06-minimal-fork-steam-board.png" alt="Opsi 06 Minimalist Fork Steam Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#1E4D3B;color:#F7F4EC;">OPSI 06 · B2</span>
+              <span class="series-tag">Seri 2 · Ref @ref/</span>
+            </div>
+            <h4>Asian Minimalist — Fork &amp; Steam Seal</h4>
+            <p>Terinspirasi <code>ref/03, 07, 11, 12</code> — stempel lingkaran Deep Jade dengan garpu 3 gigi + 3 uap dimsum &amp; chop merah.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#1E4D3B')"><span class="dot" style="background:#1E4D3B"></span>#1E4D3B</button>
+              <button class="mini-sw" onclick="copyHex('#C83E2B')"><span class="dot" style="background:#C83E2B"></span>#C83E2B</button>
+              <button class="mini-sw" onclick="copyHex('#F7F4EC')"><span class="dot" style="background:#F7F4EC"></span>#F7F4EC</button>
+              <button class="mini-sw" onclick="copyHex('#171917')"><span class="dot" style="background:#171917"></span>#171917</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPSI 07 -->
+        <article class="board-card" data-series="s2" data-style="c">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-07-pop-delivery-pin-board.png')">
+            <img src="assets/brandkits/option-07-pop-delivery-pin-board.png" alt="Opsi 07 Delivery Pin Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#FFB800;color:#141414;">OPSI 07 · C2</span>
+              <span class="series-tag">Seri 2 · Ref @ref/</span>
+            </div>
+            <h4>Bold Street-Food Pop — Delivery Pin + Cutlery</h4>
+            <p>Terinspirasi <code>ref/02, 04, 08, 14, 15</code> — ikon pin lokasi Booth &amp; Ojol kontras tinggi dengan garpu &amp; sendok diagonal.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#FFB800')"><span class="dot" style="background:#FFB800"></span>#FFB800</button>
+              <button class="mini-sw" onclick="copyHex('#D92B2B')"><span class="dot" style="background:#D92B2B"></span>#D92B2B</button>
+              <button class="mini-sw" onclick="copyHex('#141414')"><span class="dot" style="background:#141414"></span>#141414</button>
+              <button class="mini-sw" onclick="copyHex('#FAF7F0')"><span class="dot" style="background:#FAF7F0"></span>#FAF7F0</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- OPSI 08 -->
+        <article class="board-card" data-series="s2" data-style="d">
+          <div class="board-img-wrap" onclick="openLightbox('assets/brandkits/option-08-cozy-cloche-board.png')">
+            <img src="assets/brandkits/option-08-cozy-cloche-board.png" alt="Opsi 08 Warm Cloche Cutlery Brandkit" />
+            <span class="zoom-hint">Klik untuk Zoom</span>
+          </div>
+          <div class="board-body">
+            <div class="board-header">
+              <span class="dir-badge" style="background:#B85A3A;color:#F6EFE6;">OPSI 08 · D2</span>
+              <span class="series-tag">Seri 2 · Ref @ref/</span>
+            </div>
+            <h4>Premium Cozy — Warm Cloche &amp; Cutlery</h4>
+            <p>Terinspirasi <code>ref/05, 06, 09, 13</code> — siluet tudung saji Espresso &amp; brass di atas sapuan sendok &amp; garpu hangat.</p>
+            <div class="mini-swatches">
+              <button class="mini-sw" onclick="copyHex('#2B1E19')"><span class="dot" style="background:#2B1E19"></span>#2B1E19</button>
+              <button class="mini-sw" onclick="copyHex('#B85A3A')"><span class="dot" style="background:#B85A3A"></span>#B85A3A</button>
+              <button class="mini-sw" onclick="copyHex('#C99A49')"><span class="dot" style="background:#C99A49"></span>#C99A49</button>
+              <button class="mini-sw" onclick="copyHex('#F6EFE6')"><span class="dot" style="background:#F6EFE6"></span>#F6EFE6</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ALL 8 LOGOS + 48PX OJOL STRESS TEST -->
+    <section id="logos" class="section">
+      <div class="section-head">
+        <div>
+          <h3>02. Perbandingan 8 Logo Utama &amp; Uji Ikon Ojol (48×48px)</h3>
+          <p>Baris atas: Seri 1 Original (Opsi 01–04). Baris bawah: Seri 2 Referensi <code>@ref/</code> (Opsi 05–08). Mengikuti filter aktif di atas.</p>
+        </div>
+      </div>
+
+      <div class="logo-grid" id="logo-grid">
+        <!-- 01 -->
+        <div class="logo-col" data-series="s1" data-style="a">
+          <h4><span>01 · Smile Bowl</span><span style="color:#E24A2B">A1</span></h4>
+          <div class="logo-sub">Seri 1 · Modern Playful</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-01-playful-bowl/logo-concept.jpg')">
+            <img src="assets/logos/option-01-playful-bowl/logo-concept.jpg" alt="Logo 01" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#FFF8EE;border:1px solid #E6D7C3;"><img src="assets/logos/option-01-playful-bowl/logo-icon.svg" alt="Icon 01" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-01-playful-bowl/logo-mono.svg" alt="Mono 01" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+        <!-- 02 -->
+        <div class="logo-col" data-series="s1" data-style="b">
+          <h4><span>02 · Steamer "N"</span><span style="color:#4BA883">B1</span></h4>
+          <div class="logo-sub">Seri 1 · Asian Minimalist</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-02-minimal-steamer/logo-concept.jpg')">
+            <img src="assets/logos/option-02-minimal-steamer/logo-concept.jpg" alt="Logo 02" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#F7F4EC;border:1px solid #DDD5C5;"><img src="assets/logos/option-02-minimal-steamer/logo-icon.svg" alt="Icon 02" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-02-minimal-steamer/logo-mono.svg" alt="Mono 02" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+        <!-- 03 -->
+        <div class="logo-col" data-series="s1" data-style="c">
+          <h4><span>03 · Bite Ticket</span><span style="color:#FFB800">C1</span></h4>
+          <div class="logo-sub">Seri 1 · Street Pop</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-03-pop-ticket/logo-concept.png')">
+            <img src="assets/logos/option-03-pop-ticket/logo-concept.png" alt="Logo 03" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#FFB800;border:2px solid #141414;"><img src="assets/logos/option-03-pop-ticket/logo-icon.svg" alt="Icon 03" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-03-pop-ticket/logo-mono.svg" alt="Mono 03" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+        <!-- 04 -->
+        <div class="logo-col" data-series="s1" data-style="d">
+          <h4><span>04 · Hearth Arch</span><span style="color:#C99A49">D1</span></h4>
+          <div class="logo-sub">Seri 1 · Premium Cozy</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-04-cozy-arch/logo-concept.png')">
+            <img src="assets/logos/option-04-cozy-arch/logo-concept.png" alt="Logo 04" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#F6EFE6;border:1px solid #C99A49;"><img src="assets/logos/option-04-cozy-arch/logo-icon.svg" alt="Icon 04" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-04-cozy-arch/logo-mono.svg" alt="Mono 04" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="logo-col" data-series="s2" data-style="a">
+          <h4><span>05 · Cutlery Wave</span><span style="color:#E24A2B">A2</span></h4>
+          <div class="logo-sub">Seri 2 · Ref Kuliner Playful</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-05-playful-cutlery/logo-concept.png')">
+            <img src="assets/logos/option-05-playful-cutlery/logo-concept.png" alt="Logo 05" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#FFF8EE;border:1px solid #E6D7C3;"><img src="assets/logos/option-05-playful-cutlery/logo-icon.svg" alt="Icon 05" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-05-playful-cutlery/logo-mono.svg" alt="Mono 05" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+        <!-- 06 -->
+        <div class="logo-col" data-series="s2" data-style="b">
+          <h4><span>06 · Fork &amp; Steam</span><span style="color:#4BA883">B2</span></h4>
+          <div class="logo-sub">Seri 2 · Ref Kuliner Minimalist</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-06-minimal-fork-steam/logo-concept.jpg')">
+            <img src="assets/logos/option-06-minimal-fork-steam/logo-concept.jpg" alt="Logo 06" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#F7F4EC;border:1px solid #DDD5C5;"><img src="assets/logos/option-06-minimal-fork-steam/logo-icon.svg" alt="Icon 06" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-06-minimal-fork-steam/logo-mono.svg" alt="Mono 06" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+        <!-- 07 -->
+        <div class="logo-col" data-series="s2" data-style="c">
+          <h4><span>07 · Delivery Pin</span><span style="color:#FFB800">C2</span></h4>
+          <div class="logo-sub">Seri 2 · Ref Kuliner Street Pop</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-07-pop-delivery-pin/logo-concept.png')">
+            <img src="assets/logos/option-07-pop-delivery-pin/logo-concept.png" alt="Logo 07" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#FAF7F0;border:2px solid #141414;"><img src="assets/logos/option-07-pop-delivery-pin/logo-icon.svg" alt="Icon 07" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-07-pop-delivery-pin/logo-mono.svg" alt="Mono 07" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+        <!-- 08 -->
+        <div class="logo-col" data-series="s2" data-style="d">
+          <h4><span>08 · Warm Cloche</span><span style="color:#C99A49">D2</span></h4>
+          <div class="logo-sub">Seri 2 · Ref Kuliner Cozy</div>
+          <div class="logo-stage-light" onclick="openLightbox('assets/logos/option-08-cozy-cloche/logo-concept.png')">
+            <img src="assets/logos/option-08-cozy-cloche/logo-concept.png" alt="Logo 08" />
+          </div>
+          <div class="logo-stage-row">
+            <div class="logo-mini-box"><div class="ojol-icon-test" style="background:#F6EFE6;border:1px solid #C99A49;"><img src="assets/logos/option-08-cozy-cloche/logo-icon.svg" alt="Icon 08" /></div><span>Ojol 48px</span></div>
+            <div class="logo-mini-box"><img src="assets/logos/option-08-cozy-cloche/logo-mono.svg" alt="Mono 08" style="width:100%;height:34px;object-fit:contain;" /><span>Mono</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE INTERACTIVE SIMULATOR (8 OPTIONS) -->
+    <section id="simulator" class="section">
+      <div class="section-head">
+        <div>
+          <h3>03. Simulator Aplikasi Live (Semua 8 Opsi)</h3>
+          <p>Pilih salah satu dari 8 opsi untuk melihat perubahan tampilan Toko Ojol, Logo Horizontal, Stiker Segel, dan Post Medsos secara real-time.</p>
+        </div>
+      </div>
+
+      <div class="switcher-group">
+        <div class="switcher-row">
+          <span class="switcher-row-label">Seri 1 · Original</span>
+          <button class="switch-btn active" data-opt="01" onclick="setOption('01')">01 · Smile Bowl (A1)</button>
+          <button class="switch-btn" data-opt="02" onclick="setOption('02')">02 · Steamer N (B1)</button>
+          <button class="switch-btn" data-opt="03" onclick="setOption('03')">03 · Bite Ticket (C1)</button>
+          <button class="switch-btn" data-opt="04" onclick="setOption('04')">04 · Hearth Arch (D1)</button>
+        </div>
+        <div class="switcher-row">
+          <span class="switcher-row-label">Seri 2 · @ref/</span>
+          <button class="switch-btn" data-opt="05" onclick="setOption('05')">05 · Cutlery Wave (A2)</button>
+          <button class="switch-btn" data-opt="06" onclick="setOption('06')">06 · Fork &amp; Steam (B2)</button>
+          <button class="switch-btn" data-opt="07" onclick="setOption('07')">07 · Delivery Pin (C2)</button>
+          <button class="switch-btn" data-opt="08" onclick="setOption('08')">08 · Warm Cloche (D2)</button>
+        </div>
+      </div>
+
+      <div class="sim-stage">
+        <div class="sim-grid">
+          <div class="sim-card">
+            <div class="sim-label">Preview Toko Ojol (GoFood / GrabFood)</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img id="sim-icon" src="assets/logos/option-01-playful-bowl/logo-icon.svg" alt="Active Icon" style="width:52px;height:52px;object-fit:contain;" />
+                <div>
+                  <div class="sim-title" style="font-size:20px;">NU MA NI</div>
+                  <div style="font-size:12px;color:var(--brand-muted);">★ 4.9 · Dimsum, Crispy Fries &amp; Snacks</div>
+                </div>
+              </div>
+              <span class="sim-btn">BUKA</span>
+            </div>
+            <div class="sim-menu-item">
+              <div><div style="font-weight:700;font-size:14px;">Solo Happy Mood ⭐</div><div style="font-size:12px;color:var(--brand-muted);">4 Dimsum + Crispy Fries + Chili Oil</div></div>
+              <div style="font-family:var(--brand-font-mono);font-weight:700;font-size:13px;">Rp32.000</div>
+            </div>
+            <div class="sim-menu-item">
+              <div><div style="font-weight:700;font-size:14px;">Dimsum Mentai Torch 🔥</div><div style="font-size:12px;color:var(--brand-muted);">4 pcs · Saus mentai creamy smoky</div></div>
+              <div style="font-family:var(--brand-font-mono);font-weight:700;font-size:13px;">Rp27.000</div>
+            </div>
+            <div class="sim-menu-item">
+              <div><div style="font-weight:700;font-size:14px;">Cheesy Melt Fries</div><div style="font-size:12px;color:var(--brand-muted);">Box berventilasi · Saus keju pisah</div></div>
+              <div style="font-family:var(--brand-font-mono);font-weight:700;font-size:13px;">Rp22.000</div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-label">Logo Horizontal &amp; Stiker Segel Ojol</div>
+            <div style="background:var(--brand-bg);border:1px solid var(--brand-border);border-radius:12px;padding:18px;text-align:center;">
+              <img id="sim-horiz" src="assets/logos/option-01-playful-bowl/logo-full-horizontal.svg" alt="Active Horizontal Logo" style="max-width:100%;height:70px;object-fit:contain;" />
+            </div>
+            <div class="sim-seal">
+              SEALED FRESH · NU MA NI<br />
+              <span style="font-weight:500;font-size:10.5px;">Disegel hangat khusus buat kamu — Good Food, Happy Mood!</span>
+            </div>
+            <div style="margin-top:14px;font-size:12.5px;color:var(--brand-muted);">
+              <strong style="color:var(--brand-ink);">Opsi Aktif:</strong> <span id="sim-desc">Opsi 01 (A1) — Modern Playful Steaming Smile Bowl: paling hangat, ceria, dan langsung menyatu dengan janji "Happy Mood!".</span>
+            </div>
+          </div>
+
+          <div class="sim-social">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--brand-font-mono);font-size:11px;opacity:0.85;">
+              <span>@NUMANI.ID</span><span>IG / TIKTOK POST</span>
+            </div>
+            <div style="margin:22px 0;">
+              <div style="font-family:var(--brand-font-display);font-size:32px;font-weight:800;line-height:1.08;">Good Food,<br />Happy Mood!</div>
+              <p style="font-size:13px;margin-top:12px;opacity:0.9;">Jam 3 sore mulai laper? Isi ulang mood pakai Dimsum Hangat + Kentang Goreng Kriuk anti lembek.</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--brand-font-mono);font-size:11px;border-top:1px solid currentColor;padding-top:12px;opacity:0.85;">
+              <span>SOLO COMBO 25K</span><span>GOFOOD · GRABFOOD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 8-OPTION SCORECARD -->
+    <section id="scorecard" class="section">
+      <div class="section-head">
+        <div>
+          <h3>04. Ringkasan Decision Scorecard (8 Opsi)</h3>
+          <p>Bandingkan Seri 1 (Metafora/Monogram) vs Seri 2 (Referensi Kuliner <code>@ref/</code>) untuk menentukan 1 pemenang final.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Opsi</th>
+              <th>Seri</th>
+              <th>Gaya &amp; Palet</th>
+              <th>Konsep Logo</th>
+              <th>Keunggulan Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>01 · A1</strong> ★</td><td>Seri 1 Original</td><td>Modern Playful &amp; Warm</td><td>Steaming Smile Bowl + 3 Uap</td><td>Ekspresi senyum langsung menyatu dengan tagline <em>Happy Mood!</em></td></tr>
+            <tr><td><strong>02 · B1</strong></td><td>Seri 1 Original</td><td>Asian Minimalist</td><td>Bamboo Steamer Seal "N"</td><td>Paling ikonik untuk dimsum artisanal &amp; biaya cetak kraft hemat</td></tr>
+            <tr><td><strong>03 · C1</strong></td><td>Seri 1 Original</td><td>Bold Street-Food Pop</td><td>Crispy Bite Ticket "N"</td><td>Karakter street-snack grafis sangat mencolok di pasar Gen-Z</td></tr>
+            <tr><td><strong>04 · D1</strong></td><td>Seri 1 Original</td><td>Premium Cozy Comfort</td><td>Hearth Arch Monogram "N"</td><td>Tampilan paling dewasa &amp; eksklusif untuk corporate snack box</td></tr>
+            <tr><td><strong>05 · A2</strong> ★</td><td>Seri 2 @ref/</td><td>Modern Playful &amp; Warm</td><td>Culinary Circle (Fork &amp; Spoon Wave)</td><td>Instan terbaca sebagai brand makanan di thumbnail kecil 48px</td></tr>
+            <tr><td><strong>06 · B2</strong></td><td>Seri 2 @ref/</td><td>Asian Minimalist</td><td>Minimalist Seal (3-Prong Fork + Steam)</td><td>Sangat bersih, modern-editorial, unik memadukan garpu + uap</td></tr>
+            <tr><td><strong>07 · C2</strong></td><td>Seri 2 @ref/</td><td>Bold Street-Food Pop</td><td>Delivery Pin + Diagonal Cutlery</td><td>Paling kuat untuk identitas Booth Takeaway &amp; Ojol Delivery</td></tr>
+            <tr><td><strong>08 · D2</strong></td><td>Seri 2 @ref/</td><td>Premium Cozy Comfort</td><td>Warm Cloche Dome + Sweeping Cutlery</td><td>Nuansa bistro rumahan hangat, elegan &amp; jelas sebagai F&amp;B</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src="" alt="Preview" /></div>
+  <div class="toast" id="toast">Hex disalin!</div>
+
+  <script>
+    const OPTIONS = {
+      '01': { dir: 'a', icon: 'assets/logos/option-01-playful-bowl/logo-icon.svg', horiz: 'assets/logos/option-01-playful-bowl/logo-full-horizontal.svg', desc: 'Opsi 01 (A1) — Modern Playful Steaming Smile Bowl: paling hangat, ceria, dan langsung menyatu dengan janji "Happy Mood!".' },
+      '02': { dir: 'b', icon: 'assets/logos/option-02-minimal-steamer/logo-icon.svg', horiz: 'assets/logos/option-02-minimal-steamer/logo-full-horizontal.svg', desc: 'Opsi 02 (B1) — Asian Minimalist Bamboo Steamer "N": bersih, estetik artisanal dengan monogram N terintegrasi.' },
+      '03': { dir: 'c', icon: 'assets/logos/option-03-pop-ticket/logo-icon.svg', horiz: 'assets/logos/option-03-pop-ticket/logo-full-horizontal.svg', desc: 'Opsi 03 (C1) — Bold Street-Food Pop Bite Ticket "N": kontras tinggi, mencolok untuk booth ramai & konten viral TikTok.' },
+      '04': { dir: 'd', icon: 'assets/logos/option-04-cozy-arch/logo-icon.svg', horiz: 'assets/logos/option-04-cozy-arch/logo-full-horizontal.svg', desc: 'Opsi 04 (D1) — Premium Cozy Hearth Arch "N": elegan hangat untuk segmen kantoran, keluarga urban, & snack box.' },
+      '05': { dir: 'a', icon: 'assets/logos/option-05-playful-cutlery/logo-icon.svg', horiz: 'assets/logos/option-05-playful-cutlery/logo-full-horizontal.svg', desc: 'Opsi 05 (A2 · Ref) — Playful Culinary Circle Wave: langsung terbaca sebagai brand makanan ceria dengan negative-space garpu & sendok.' },
+      '06': { dir: 'b', icon: 'assets/logos/option-06-minimal-fork-steam/logo-icon.svg', horiz: 'assets/logos/option-06-minimal-fork-steam/logo-full-horizontal.svg', desc: 'Opsi 06 (B2 · Ref) — Minimalist Fork & Steam Seal: garpu 3 gigi + 3 uap dimsum super bersih ala kedai modern.' },
+      '07': { dir: 'c', icon: 'assets/logos/option-07-pop-delivery-pin/logo-icon.svg', horiz: 'assets/logos/option-07-pop-delivery-pin/logo-full-horizontal.svg', desc: 'Opsi 07 (C2 · Ref) — Street Pop Delivery Pin + Cutlery: ikon lokasi + alat makan paling relevan untuk GoFood/GrabFood/Booth.' },
+      '08': { dir: 'd', icon: 'assets/logos/option-08-cozy-cloche/logo-icon.svg', horiz: 'assets/logos/option-08-cozy-cloche/logo-full-horizontal.svg', desc: 'Opsi 08 (D2 · Ref) — Premium Cozy Cloche & Cutlery: kubah tudung saji hangat di atas sapuan sendok & garpu berkelas.' }
+    };
+
+    function setOption(opt) {
+      const cfg = OPTIONS[opt];
+      document.documentElement.setAttribute('data-direction', cfg.dir);
+      document.querySelectorAll('.switch-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.opt === opt));
+      document.getElementById('sim-icon').src = cfg.icon;
+      document.getElementById('sim-horiz').src = cfg.horiz;
+      document.getElementById('sim-desc').textContent = cfg.desc;
+    }
+
+    function filterOptions(mode, el) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      const isSeries = (mode === 's1' || mode === 's2');
+      const isStyle = ['a', 'b', 'c', 'd'].includes(mode);
+
+      document.querySelectorAll('.board-card, .logo-col').forEach(card => {
+        let show = true;
+        if (isSeries) show = card.dataset.series === mode;
+        if (isStyle) show = card.dataset.style === mode;
+        card.classList.toggle('hidden', !show);
+      });
+
+      document.querySelectorAll('.series-banner').forEach(banner => {
+        const key = banner.dataset.seriesBanner;
+        banner.classList.toggle('hidden', isSeries && key !== mode);
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      const t = document.getElementById('toast');
+      t.textContent = hex + ' disalin ke clipboard!';
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+  </script>
+</body>
+</html>

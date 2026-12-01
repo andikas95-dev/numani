@@ -1,0 +1,91 @@
+{
+  "brand": "ClaudeKit Marketing - Primary",
+  "primitive": {
+    "color": {
+      "primary": {
+        "50": {
+          "$value": "#FCEDEA",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#F9DBD5",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#F3B7AA",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#EE9280",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#E86E55",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#E24A2B",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#C03F25",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#9E341E",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#7C2918",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#5A1E11",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "50": {
+          "$value": "#FEF8EA",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#FDF1D6",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#FBE2AD",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#F8D483",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#F6C55A",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#F4B731",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#CF9C2A",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#AB8022",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#86651B",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#624914",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

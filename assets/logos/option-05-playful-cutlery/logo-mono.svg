@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120" role="img" aria-label="NU MA NI Monochrome Logo - Playful Culinary Circle">
+  <defs>
+    <clipPath id="am-circle-clip">
+      <circle cx="60" cy="60" r="48"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(8, 6) scale(0.88)">
+    <g clip-path="url(#am-circle-clip)">
+      <rect x="0" y="0" width="120" height="120" fill="#1F1A17"/>
+      <path d="M12 56 C32 52, 48 48, 60 46 C64 45.2, 67 42.5, 70 39 L86 35.5 C88 35, 89 37.8, 87 38.4 L73 41.5 L73.8 44.5 L88.5 41.4 C90.5 41, 91.5 43.8, 89.5 44.3 L74.6 47.4 L75.4 50.4 L90 47.3 C92 46.9, 93 49.7, 91 50.2 L75 53.6 C70 54.6, 65 53.2, 60.5 53.5 C46 55.2, 28 60.5, 10 66 Z" fill="#FFFFFF"/>
+      <path d="M108 64 C90 70, 74 75, 60 77 C54 78, 50 83, 40 84.5 C29 86.2, 21 81, 22 73.5 C23 66.5, 32 62.5, 42 64.5 C49 66, 54 70, 60.5 69.5 C76 68, 92 62.5, 110 56 Z" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="132" y="66" font-family="'Plus Jakarta Sans', 'Nunito', 'Segoe UI', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="4" fill="#1F1A17">NU MA NI</text>
+  <text x="134" y="94" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4" fill="#1F1A17">Good Food, Happy Mood!</text>
+</svg>
