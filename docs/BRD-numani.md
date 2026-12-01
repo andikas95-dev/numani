@@ -99,7 +99,7 @@ Seluruh **8 opsi identitas visual** telah disiapkan lengkap (Brandkit Board 3×3
 | **Opsi 08 (D2)** | Seri 2 `@ref/` | Premium Cozy Comfort (`#2B1E19`, `#B85A3A`, `#C99A49`, `#F6EFE6`) | **Warm Cloche & Cutlery** (`ref/05, 06, 09, 13`: tudung saji + sendok garpu) | Kesan dapur rumahan premium yang jelas menonjolkan kuliner |
 
 ### Panduan Pengambilan Keputusan (Decision Scorecard)
-Gunakan halaman interaktif [brand-comparison.html](file:///mnt/storage/Project/Freelance/numani/brand-comparison.html) (tersedia filter *Semua 8 Opsi*, *Seri 1*, *Seri 2*, atau perbandingan langsung per gaya seperti *Playful 01 vs 05*) untuk memilih **1 opsi pemenang** sebelum produksi cetak massal kemasan dan renovasi booth.
+Gunakan halaman interaktif [index.html](../index.html) (tersedia filter *Semua 8 Opsi*, *Seri 1*, *Seri 2*, atau perbandingan langsung per gaya seperti *Playful 01 vs 05*) untuk memilih **1 opsi pemenang** sebelum produksi cetak massal kemasan dan renovasi booth.
 
 ---
 
